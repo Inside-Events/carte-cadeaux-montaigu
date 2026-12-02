@@ -1,0 +1,600 @@
+<title>Terres de Montaigu · Commerces</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap">
+
+<style>
+/* ── TOKENS ── */
+:root {
+  --bg:       #F7F5F0;
+  --surface:  #FFFFFF;
+  --fg:       #1A1612;
+  --fg-muted: #6B6560;
+  --border:   #E5E0D8;
+  --hero-bg:  #111820;
+  --hero-fg:  #F7F5F0;
+  --accent:   #2D6A4F;
+  --accent-lt:#D8EDDF;
+
+  --c-beaute:   #C084A4; --c-beaute-lt:   #FAF0F6;
+  --c-gastro:   #D97706; --c-gastro-lt:   #FEF3C7;
+  --c-distrib:  #2563EB; --c-distrib-lt:  #DBEAFE;
+  --c-loisirs:  #7C3AED; --c-loisirs-lt:  #EDE9FE;
+  --c-maison:   #059669; --c-maison-lt:   #D1FAE5;
+  --c-mode:     #DC4A29; --c-mode-lt:     #FEE8E2;
+  --c-services: #64748B; --c-services-lt: #F1F5F9;
+
+  --v-monta: #2D6A4F;
+  --v-bouff:  #2563EB;
+  --v-sg:    #DC4A29;
+  --v-sh:    #B5720D;
+  --v-lg:    #7C3AED;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131110; --surface: #1E1C1A; --fg: #F0EDE8; --fg-muted: #9A9590;
+    --border: #2E2B28; --hero-bg: #090B0F; --hero-fg: #F0EDE8;
+    --accent-lt: #0D3D25;
+    --c-beaute-lt:#2A1420; --c-gastro-lt:#2D1A00; --c-distrib-lt:#0D1E3A;
+    --c-loisirs-lt:#1E1030; --c-maison-lt:#0A2318; --c-mode-lt:#301008;
+    --c-services-lt:#15191F;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131110; --surface: #1E1C1A; --fg: #F0EDE8; --fg-muted: #9A9590;
+  --border: #2E2B28; --hero-bg: #090B0F; --hero-fg: #F0EDE8;
+  --accent-lt: #0D3D25;
+  --c-beaute-lt:#2A1420; --c-gastro-lt:#2D1A00; --c-distrib-lt:#0D1E3A;
+  --c-loisirs-lt:#1E1030; --c-maison-lt:#0A2318; --c-mode-lt:#301008;
+  --c-services-lt:#15191F;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--bg); color: var(--fg);
+  font-size: 15px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HERO */
+.hero {
+  background: var(--hero-bg); color: var(--hero-fg);
+  padding-block: 52px 44px;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 52px);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(45,106,79,.25) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 15% 80%, rgba(181,114,13,.15) 0%, transparent 55%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 900px; margin-inline: auto;
+  padding-inline: max(24px, env(safe-area-inset-left,0px)) max(24px, env(safe-area-inset-right,0px));
+  position: relative;
+}
+.hero-eyebrow {
+  font-size: 11px; font-weight: 500; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--accent-lt); opacity: .85; margin-bottom: 14px;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(30px, 6vw, 58px); font-weight: 800;
+  line-height: 1.0; letter-spacing: -.02em; text-wrap: balance; margin-bottom: 14px;
+}
+.hero h1 em { font-style: normal; color: #52b788; }
+.hero-sub {
+  font-size: 15px; font-weight: 300; opacity: .65;
+  max-width: 460px; margin-bottom: 32px; line-height: 1.65;
+}
+.hero-stats { display: flex; gap: 28px; flex-wrap: wrap; }
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.stat-num {
+  font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.stat-label {
+  font-size: 11px; font-weight: 400; letter-spacing: .08em;
+  text-transform: uppercase; opacity: .5;
+}
+
+/* TOOLBAR */
+body::before {
+  content: ''; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 51; background: var(--bg);
+}
+.toolbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  background: var(--bg); border-bottom: 1px solid var(--border); padding-block: 10px;
+}
+.toolbar-inner {
+  max-width: 900px; margin-inline: auto;
+  padding-inline: max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px));
+  display: flex; align-items: center; gap: 10px;
+}
+.search-wrap { flex: 1; position: relative; }
+.search-icon {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  color: var(--fg-muted); pointer-events: none; display: flex;
+}
+#search {
+  width: 100%; height: 40px; padding: 0 12px 0 36px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  font-family: inherit; font-size: 14px; color: var(--fg); outline: none;
+  transition: border-color .15s;
+}
+#search::placeholder { color: var(--fg-muted); }
+#search:focus { border-color: var(--accent); }
+.btn-filter {
+  display: flex; align-items: center; gap: 6px;
+  height: 40px; padding: 0 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  font-family: inherit; font-size: 13px; font-weight: 500; color: var(--fg);
+  cursor: pointer; white-space: nowrap; transition: border-color .15s, background .15s;
+}
+.btn-filter:hover { background: var(--border); }
+.btn-filter.active { border-color: var(--accent); color: var(--accent); }
+.filter-dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; display: none; }
+.btn-filter.has-filters .filter-dot { display: block; }
+
+/* FILTER PANEL */
+.filter-panel {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  overflow: hidden; transition: max-height .25s cubic-bezier(.4,0,.2,1); max-height: 0;
+}
+.filter-panel.open { max-height: 500px; }
+.filter-panel-inner {
+  max-width: 900px; margin-inline: auto;
+  padding: 16px max(16px, env(safe-area-inset-left,0px)) 20px max(16px, env(safe-area-inset-right,0px));
+}
+.filter-section { margin-bottom: 14px; }
+.filter-label {
+  font-size: 10px; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--fg-muted); margin-bottom: 8px;
+}
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 11px; border-radius: 20px; border: 1.5px solid var(--border);
+  font-size: 13px; color: var(--fg-muted); cursor: pointer;
+  background: transparent; font-family: inherit; transition: all .12s; line-height: 1;
+}
+.pill:hover { border-color: var(--fg-muted); color: var(--fg); }
+.pill.active { color: white; border-color: transparent; }
+.pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
+
+.pill[data-cat="DETENTE, SOINS ET BEAUTE"].active { background: var(--c-beaute); }
+.pill[data-cat="GASTRONOMIE"].active              { background: var(--c-gastro); }
+.pill[data-cat="GRANDE DISTRIBUTION"].active      { background: var(--c-distrib); }
+.pill[data-cat="LOISIRS"].active                  { background: var(--c-loisirs); }
+.pill[data-cat="MAISON"].active                   { background: var(--c-maison); }
+.pill[data-cat="MODE"].active                     { background: var(--c-mode); }
+.pill[data-cat="SERVICES"].active                 { background: var(--c-services); }
+
+.pill[data-ville="MONTAIGU"].active               { background: var(--v-monta); }
+.pill[data-ville="BOUFFERE"].active               { background: var(--v-bouff); }
+.pill[data-ville="ST GEORGES DE MONTAIGU"].active { background: var(--v-sg); }
+.pill[data-ville="ST HILAIRE DE LOULAY"].active   { background: var(--v-sh); }
+.pill[data-ville="LA GUYONNIERE"].active          { background: var(--v-lg); }
+
+.filter-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 12px; border-top: 1px solid var(--border); margin-top: 4px;
+}
+.btn-reset {
+  font-family: inherit; font-size: 13px; color: var(--fg-muted);
+  background: none; border: none; cursor: pointer; padding: 0;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.btn-reset:hover { color: var(--fg); }
+.result-count { font-size: 13px; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+.result-count strong { color: var(--fg); font-weight: 600; }
+
+/* MAIN */
+.main {
+  max-width: 900px; margin-inline: auto;
+  padding: 28px max(16px, env(safe-area-inset-left,0px)) 64px max(16px, env(safe-area-inset-right,0px));
+}
+
+/* GROUP */
+.group-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px; margin-top: 32px;
+}
+.group-header:first-child { margin-top: 0; }
+.group-stripe { width: 4px; height: 22px; border-radius: 2px; flex-shrink: 0; }
+.group-title {
+  font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+}
+.group-count { font-size: 12px; color: var(--fg-muted); font-variant-numeric: tabular-nums; margin-left: auto; }
+
+/* CARDS */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 6px;
+  transition: transform .12s, box-shadow .12s; position: relative; overflow: hidden;
+}
+.card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; border-radius: 12px 0 0 12px;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px -4px rgba(0,0,0,.12); }
+.card-nom { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.card-metier { font-size: 13px; color: var(--fg-muted); line-height: 1.3; }
+.card-footer { display: flex; align-items: center; margin-top: 4px; }
+.card-ville {
+  font-size: 11px; font-weight: 500; letter-spacing: .06em;
+  text-transform: uppercase; padding: 3px 8px; border-radius: 20px; line-height: 1;
+}
+
+.card[data-cat="DETENTE, SOINS ET BEAUTE"]::before { background: var(--c-beaute); }
+.card[data-cat="GASTRONOMIE"]::before              { background: var(--c-gastro); }
+.card[data-cat="GRANDE DISTRIBUTION"]::before      { background: var(--c-distrib); }
+.card[data-cat="LOISIRS"]::before                  { background: var(--c-loisirs); }
+.card[data-cat="MAISON"]::before                   { background: var(--c-maison); }
+.card[data-cat="MODE"]::before                     { background: var(--c-mode); }
+.card[data-cat="SERVICES"]::before                 { background: var(--c-services); }
+
+.card[data-ville="MONTAIGU"] .card-ville               { background: color-mix(in srgb, var(--v-monta) 12%, transparent); color: var(--v-monta); }
+.card[data-ville="BOUFFERE"] .card-ville               { background: color-mix(in srgb, var(--v-bouff) 12%, transparent); color: var(--v-bouff); }
+.card[data-ville="ST GEORGES DE MONTAIGU"] .card-ville { background: color-mix(in srgb, var(--v-sg) 12%, transparent); color: var(--v-sg); }
+.card[data-ville="ST HILAIRE DE LOULAY"] .card-ville   { background: color-mix(in srgb, var(--v-sh) 12%, transparent); color: var(--v-sh); }
+.card[data-ville="LA GUYONNIERE"] .card-ville          { background: color-mix(in srgb, var(--v-lg) 12%, transparent); color: var(--v-lg); }
+
+/* ÉTATS */
+.state-msg { text-align: center; padding: 64px 16px; color: var(--fg-muted); }
+.state-msg .emoji { font-size: 36px; margin-bottom: 12px; }
+.state-msg p { font-size: 15px; }
+.state-msg small { font-size: 13px; opacity: .7; }
+.loading-bar {
+  height: 3px; background: var(--border); border-radius: 2px;
+  overflow: hidden; margin-bottom: 12px; width: 120px; margin-inline: auto;
+}
+.loading-bar-inner {
+  height: 100%; background: var(--accent); border-radius: 2px;
+  animation: loadbar 1.2s ease-in-out infinite;
+  transform-origin: left;
+}
+@keyframes loadbar {
+  0%   { transform: scaleX(0) translateX(0); }
+  50%  { transform: scaleX(1) translateX(0); }
+  100% { transform: scaleX(0) translateX(200%); }
+}
+
+/* FOOTER */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 20px max(16px, env(safe-area-inset-left,0px));
+  padding-bottom: max(20px, env(safe-area-inset-bottom,0px));
+  text-align: center; font-size: 12px; color: var(--fg-muted);
+}
+.footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 540px) {
+  .hero h1 { font-size: 34px; }
+  .cards { grid-template-columns: 1fr; }
+}
+</style>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="search-wrap">
+      <span class="search-icon">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </span>
+      <input type="search" id="search" placeholder="Rechercher un commerce…" autocomplete="off" spellcheck="false">
+    </div>
+    <button class="btn-filter" id="btn-filter" aria-expanded="false">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg>
+      Filtres
+      <span class="filter-dot"></span>
+    </button>
+  </div>
+</div>
+
+<!-- FILTER PANEL -->
+<div class="filter-panel" id="filter-panel">
+  <div class="filter-panel-inner">
+    <div class="filter-section">
+      <div class="filter-label">Catégorie</div>
+      <div class="pills" id="cat-pills"></div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-label">Commune</div>
+      <div class="pills" id="ville-pills"></div>
+    </div>
+    <div class="filter-footer">
+      <button class="btn-reset" id="btn-reset">Réinitialiser</button>
+      <span class="result-count" id="result-count"><strong>—</strong> commerces</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Carte-cadeaux · Terres de Montaigu</p>
+    <h1>Les commerces <em>adhérents</em></h1>
+    <p class="hero-sub">Utilisez votre carte-cadeaux chez nos commerçants — coiffeurs, restaurants, boutiques, services et bien plus.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" id="stat-total">—</span><span class="stat-label">Commerces</span></div>
+      <div class="stat"><span class="stat-num" id="stat-cats">—</span><span class="stat-label">Catégories</span></div>
+      <div class="stat"><span class="stat-num" id="stat-villes">—</span><span class="stat-label">Communes</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<main class="main" id="main">
+  <div class="state-msg" id="loading">
+    <div class="loading-bar"><div class="loading-bar-inner"></div></div>
+    <p>Chargement des commerces…</p>
+  </div>
+</main>
+
+<footer class="footer">
+  Programme carte-cadeaux · <a href="https://www.terres-de-montaigu.fr" target="_blank" rel="noopener">Terres de Montaigu</a>
+</footer>
+
+<script>
+// ── URL DU GOOGLE SHEET (CSV public) ─────────────────────────────────────────
+const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSDkD-HTMvthBFmrrETLghXTPc-nQJzGX84ohA4h3zsqAspZHM2UAYlzpCWBZK_GnyadH1_mRuvIr1X/pub?output=csv';
+
+// ── LIBELLÉS ──────────────────────────────────────────────────────────────────
+const CAT_LABELS = {
+  'DETENTE, SOINS ET BEAUTE': 'Beauté & Détente',
+  'GASTRONOMIE':              'Gastronomie',
+  'GRANDE DISTRIBUTION':      'Distribution',
+  'LOISIRS':                  'Loisirs',
+  'MAISON':                   'Maison & Jardin',
+  'MODE':                     'Mode',
+  'SERVICES':                 'Services',
+};
+const CAT_VAR = {
+  'DETENTE, SOINS ET BEAUTE': 'beaute',
+  'GASTRONOMIE':              'gastro',
+  'GRANDE DISTRIBUTION':      'distrib',
+  'LOISIRS':                  'loisirs',
+  'MAISON':                   'maison',
+  'MODE':                     'mode',
+  'SERVICES':                 'services',
+};
+const CAT_ORDER   = Object.keys(CAT_LABELS);
+const VILLE_LABELS = {
+  'MONTAIGU':               'Montaigu',
+  'BOUFFERE':               'Boufféré',
+  'ST GEORGES DE MONTAIGU':'St-Georges',
+  'ST HILAIRE DE LOULAY':  'St-Hilaire',
+  'LA GUYONNIERE':          'La Guyonnière',
+};
+const VILLE_ORDER = Object.keys(VILLE_LABELS);
+
+let DATA = [];
+let activeCats   = new Set();
+let activeVilles = new Set();
+
+// ── CSV PARSER ────────────────────────────────────────────────────────────────
+function parseCSV(text) {
+  const lines = text.trim().split(/\r?\n/);
+  if (lines.length < 2) return [];
+  // Ligne 1 = en-têtes (cat, nom, metier, ville)
+  const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g,'').toLowerCase());
+  const iCat    = headers.findIndex(h => h === 'cat');
+  const iNom    = headers.findIndex(h => h === 'nom');
+  const iMetier = headers.findIndex(h => h === 'metier');
+  const iVille  = headers.findIndex(h => h === 'ville');
+
+  const result = [];
+  for (let i = 1; i < lines.length; i++) {
+    const cols = splitCSVLine(lines[i]);
+    const nom = clean(cols[iNom]);
+    if (!nom) continue;
+    result.push({
+      cat:    clean(cols[iCat])    || 'SERVICES',
+      nom,
+      metier: clean(cols[iMetier]) || '',
+      ville:  clean(cols[iVille])  || 'MONTAIGU',
+    });
+  }
+  return result;
+}
+
+function splitCSVLine(line) {
+  const result = []; let cur = ''; let inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (c === '"') { inQ = !inQ; continue; }
+    if (c === ',' && !inQ) { result.push(cur); cur = ''; continue; }
+    cur += c;
+  }
+  result.push(cur);
+  return result;
+}
+
+function clean(s) {
+  return (s || '').trim().replace(/^"|"$/g, '').trim();
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────────────────
+function norm(s) {
+  return (s || '').toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9 ]/g, ' ');
+}
+function esc(s) {
+  return String(s || '')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── FILTRAGE ──────────────────────────────────────────────────────────────────
+function getFiltered() {
+  const q = norm(document.getElementById('search').value.trim());
+  return DATA.filter(d => {
+    if (activeCats.size   && !activeCats.has(d.cat))     return false;
+    if (activeVilles.size && !activeVilles.has(d.ville)) return false;
+    if (q) {
+      const hay = norm(d.nom + ' ' + d.metier + ' ' + (VILLE_LABELS[d.ville] || d.ville));
+      return q.split(' ').filter(Boolean).every(w => hay.includes(w));
+    }
+    return true;
+  });
+}
+
+// ── RENDU ─────────────────────────────────────────────────────────────────────
+function render() {
+  const filtered = getFiltered();
+  document.getElementById('result-count').innerHTML =
+    `<strong>${filtered.length}</strong> commerce${filtered.length !== 1 ? 's' : ''}`;
+  document.getElementById('loading').hidden = true;
+
+  const main = document.getElementById('main');
+
+  if (!filtered.length) {
+    main.innerHTML = `<div class="state-msg">
+      <div class="emoji">🔍</div>
+      <p>Aucun commerce ne correspond.</p>
+      <small>Essayez d'autres mots-clés ou réinitialisez les filtres.</small>
+    </div>`;
+    return;
+  }
+
+  const groups = {};
+  CAT_ORDER.forEach(c => { groups[c] = []; });
+  filtered.forEach(d => {
+    if (!groups[d.cat]) groups[d.cat] = [];
+    groups[d.cat].push(d);
+  });
+
+  // Catégories inconnues à la fin
+  filtered.forEach(d => {
+    if (!CAT_ORDER.includes(d.cat)) {
+      if (!groups[d.cat]) groups[d.cat] = [];
+    }
+  });
+
+  let html = '';
+  [...CAT_ORDER, ...Object.keys(groups).filter(c => !CAT_ORDER.includes(c))].forEach(cat => {
+    const items = groups[cat];
+    if (!items || !items.length) return;
+    const label = CAT_LABELS[cat] || cat;
+    const v     = CAT_VAR[cat]    || 'services';
+    html += `<div class="group-header">
+      <div class="group-stripe" style="background:var(--c-${v})"></div>
+      <span class="group-title">${esc(label)}</span>
+      <span class="group-count">${items.length}</span>
+    </div><div class="cards">`;
+    items.forEach(d => {
+      const vl = VILLE_LABELS[d.ville] || d.ville;
+      html += `<div class="card" data-cat="${esc(d.cat)}" data-ville="${esc(d.ville)}">
+        <div class="card-nom">${esc(d.nom)}</div>
+        <div class="card-metier">${esc(d.metier)}</div>
+        <div class="card-footer"><span class="card-ville">${esc(vl)}</span></div>
+      </div>`;
+    });
+    html += '</div>';
+  });
+  main.innerHTML = html;
+}
+
+// ── PILLS ─────────────────────────────────────────────────────────────────────
+function buildPills() {
+  // Catégories présentes dans les données
+  const catsPresentes  = [...new Set(DATA.map(d => d.cat))];
+  const villesPresentes = [...new Set(DATA.map(d => d.ville))];
+
+  const catWrap   = document.getElementById('cat-pills');
+  const villeWrap = document.getElementById('ville-pills');
+  catWrap.innerHTML   = '';
+  villeWrap.innerHTML = '';
+
+  const orderedCats   = [...CAT_ORDER.filter(c => catsPresentes.includes(c)),
+                         ...catsPresentes.filter(c => !CAT_ORDER.includes(c))];
+  const orderedVilles = [...VILLE_ORDER.filter(v => villesPresentes.includes(v)),
+                         ...villesPresentes.filter(v => !VILLE_ORDER.includes(v))];
+
+  orderedCats.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'pill'; btn.dataset.cat = cat;
+    btn.innerHTML = `<span class="dot"></span>${esc(CAT_LABELS[cat] || cat)}`;
+    btn.addEventListener('click', () => {
+      activeCats.has(cat) ? activeCats.delete(cat) : activeCats.add(cat);
+      btn.classList.toggle('active', activeCats.has(cat));
+      updateFilterBtn(); render();
+    });
+    catWrap.appendChild(btn);
+  });
+
+  orderedVilles.forEach(v => {
+    const btn = document.createElement('button');
+    btn.className = 'pill'; btn.dataset.ville = v;
+    btn.innerHTML = `<span class="dot"></span>${esc(VILLE_LABELS[v] || v)}`;
+    btn.addEventListener('click', () => {
+      activeVilles.has(v) ? activeVilles.delete(v) : activeVilles.add(v);
+      btn.classList.toggle('active', activeVilles.has(v));
+      updateFilterBtn(); render();
+    });
+    villeWrap.appendChild(btn);
+  });
+
+  // Stats hero
+  document.getElementById('stat-total').textContent  = DATA.length;
+  document.getElementById('stat-cats').textContent   = catsPresentes.length;
+  document.getElementById('stat-villes').textContent = villesPresentes.length;
+}
+
+function updateFilterBtn() {
+  const has = activeCats.size || activeVilles.size;
+  document.getElementById('btn-filter').classList.toggle('has-filters', !!has);
+}
+
+// ── EVENTS ────────────────────────────────────────────────────────────────────
+document.getElementById('btn-filter').addEventListener('click', () => {
+  const panel = document.getElementById('filter-panel');
+  const btn   = document.getElementById('btn-filter');
+  const open  = !panel.classList.contains('open');
+  panel.classList.toggle('open', open);
+  btn.classList.toggle('active', open);
+  btn.setAttribute('aria-expanded', open);
+});
+
+document.getElementById('btn-reset').addEventListener('click', () => {
+  activeCats.clear(); activeVilles.clear();
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  document.getElementById('search').value = '';
+  updateFilterBtn(); render();
+});
+
+let searchTimer;
+document.getElementById('search').addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(render, 120);
+});
+
+// ── CHARGEMENT ────────────────────────────────────────────────────────────────
+fetch(SHEET_CSV_URL)
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+  .then(csv => {
+    DATA = parseCSV(csv);
+    if (!DATA.length) throw new Error('Le sheet semble vide ou mal formaté.');
+    buildPills();
+    render();
+  })
+  .catch(err => {
+    document.getElementById('loading').innerHTML = `<div class="state-msg">
+      <div class="emoji">⚠️</div>
+      <p>Impossible de charger la liste.</p>
+      <small>Vérifiez que le Google Sheet est bien publié sur le web.<br>${esc(err.message)}</small>
+    </div>`;
+  });
+</script>
