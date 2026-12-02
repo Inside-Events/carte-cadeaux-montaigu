@@ -348,7 +348,7 @@ body::before {
 
 <script>
 // ── URL DU GOOGLE SHEET (CSV public) ─────────────────────────────────────────
-const SHEET_CSV_URL = 'https://corsproxy.io/?url=' + encodeURIComponent('https://docs.google.com/spreadsheets/d/e/2PACX-1vSDkD-HTMvthBFmrrETLghXTPc-nQJzGX84ohA4h3zsqAspZHM2UAYlzpCWBZK_GnyadH1_mRuvIr1X/pub?gid=0&single=true&output=csv');
+const SHEET_CSV_URL = 'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://docs.google.com/spreadsheets/d/e/2PACX-1vSDkD-HTMvthBFmrrETLghXTPc-nQJzGX84ohA4h3zsqAspZHM2UAYlzpCWBZK_GnyadH1_mRuvIr1X/pub?gid=0&single=true&output=csv');
 
 // ── LIBELLÉS ──────────────────────────────────────────────────────────────────
 const CAT_LABELS = {
@@ -388,11 +388,13 @@ function parseCSV(text) {
   const lines = text.trim().split(/\r?\n/);
   if (lines.length < 2) return [];
   // Ligne 1 = en-têtes (cat, nom, metier, ville)
-  const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g,'').toLowerCase());
-  const iCat    = headers.findIndex(h => h === 'cat');
-  const iNom    = headers.findIndex(h => h === 'nom');
-  const iMetier = headers.findIndex(h => h === 'metier');
-  const iVille  = headers.findIndex(h => h === 'ville');
+  const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g,'').toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g,''));
+  // Accepte les en-têtes français (catégorie/enseigne/métier/ville) ou anglais (cat/nom/metier/ville)
+  const iCat    = headers.findIndex(h => h.includes('cat'));
+  const iNom    = headers.findIndex(h => h.includes('enseigne') || h === 'nom');
+  const iMetier = headers.findIndex(h => h.includes('metier') || h.includes('met'));
+  const iVille  = headers.findIndex(h => h.includes('ville'));
 
   const result = [];
   for (let i = 1; i < lines.length; i++) {
