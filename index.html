@@ -348,7 +348,9 @@ body::before {
 
 <script>
 // ── URL DU GOOGLE SHEET (CSV public) ─────────────────────────────────────────
-const SHEET_CSV_URL = 'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://docs.google.com/spreadsheets/d/e/2PACX-1vSDkD-HTMvthBFmrrETLghXTPc-nQJzGX84ohA4h3zsqAspZHM2UAYlzpCWBZK_GnyadH1_mRuvIr1X/pub?gid=0&single=true&output=csv');
+// GViz query API — CORS natif Google, pas de proxy nécessaire
+const SHEET_ID = '1JC6JDvnexYFX2VwolrPqWFl3ZCz8zcenjGXy_jxd_nY';
+const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Commerces`;
 
 // ── LIBELLÉS ──────────────────────────────────────────────────────────────────
 const CAT_LABELS = {
